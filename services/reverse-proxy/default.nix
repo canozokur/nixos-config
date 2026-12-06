@@ -43,6 +43,7 @@ let
       name = item.name;
       value = {
         dnsProvider = "cloudflare";
+        dnsResolver = "1.1.1.1:53";
         environmentFile = config.sops.secrets."cloudflare".path;
         group = "nginx";
         extraDomainNames = item.value.serverAliases or [ ];
