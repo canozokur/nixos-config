@@ -125,11 +125,12 @@ in
 
       extraUpFlags =
         [ "--login-server=${cfg.controlServer}" ]
-        # Consume the subnet routers' routes except on the routers themselves
-        # (accepting a route for an already-connected LAN is noise) and on
-        # boxes that opt out to keep LAN access direct.
-        ++ lib.optionals (cfg.advertiseRoutes == [ ] && cfg.acceptRoutes) [
-          "--accept-routes"
+        # Consume the subnet routers' routes, except on the routers themselves.
+        # `tailscale up` leaves unspecified prefs untouched, so false must be
+        # stated explicitly or a previously accepted route keeps shadowing the
+        # directly-connected LAN.
+        ++ lib.optionals (cfg.advertiseRoutes == [ ]) [
+          "--accept-routes=${lib.boolToString cfg.acceptRoutes}"
         ]
         ++ lib.optionals (cfg.advertiseRoutes != [ ]) [
           "--advertise-routes=${lib.concatStringsSep "," cfg.advertiseRoutes}"
