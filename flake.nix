@@ -108,7 +108,7 @@
           users = [ "canozokur" ];
           services = [
             "gaming"
-            "sunshine"
+            "wolf"
             "virt-host"
             "tailscale"
             "base/remote-builder-client"
