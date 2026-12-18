@@ -10,6 +10,7 @@
       efi.canTouchEfiVariables = true;
       timeout = 30; # large t/o to make sure we get a screen on boot at home
     };
+    supportedFilesystems = [ "nfs" ];
   };
 
   networking = {
