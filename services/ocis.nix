@@ -214,7 +214,9 @@ in
       locationExtraConfig = ''
         client_max_body_size 0;
       '';
-      exposure = "internal";
+      exposure = "public";
+      # native OIDC via authelia; no nginx forward-auth on top
+      forwardAuth = false;
       # SSO via authelia: the web client plus the three native-app clients.
       # `groups` gates access; each client gets its own generated policy.
       oidc = [
@@ -291,6 +293,10 @@ in
     ];
 
     networking.firewall.interfaces.${iface}.allowedTCPPorts = [
+      config.services.ocis.port
+    ];
+    # public tier proxies reach the lanIP over tailnet
+    networking.firewall.interfaces.${config.box.networking.tailnet.interface}.allowedTCPPorts = [
       config.services.ocis.port
     ];
   };
